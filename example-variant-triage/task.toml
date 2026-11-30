@@ -1,0 +1,33 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "example/variant-triage"
+version = "1.0.0"
+description = "Format example: clean a two-plate enzyme mutational scan, predict fitness at withheld residue positions, and select a diverse top-10 variant panel."
+authors = [] # Leave blank — do not include your name or contact info.
+keywords = ["protein-engineering", "panel-design", "data-repair", "example"]
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 14400.0 # 4 hours. check.sh requires at least 14400.
+user = "agent"
+network_mode = "no-network" # Keeps the model offline even when a run allows hosts for agent setup.
+
+[environment]
+# No internet: install tools, weights and references in environment/Dockerfile.
+# Only use "allowlist" or "public" (here and under [agent]) when live bio DBs/APIs (PDB/UniProt/PubMed) are needed and cannot reveal ground truth.
+network_mode = "no-network"
+build_timeout_sec = 600.0
+os = "linux"
+# Set CPU, memory and disk (storage_mb) to what your workflow needs. For heavy tools
+# (BWA, STAR, GATK, OpenMM, GROMACS), use a realistic slice of the data, such as one chromosome.
+cpus = 2
+memory_mb = 4096
+# To request a GPU for heavy models (e.g. pLMs or co-folding), uncomment these and use a CUDA
+# base image. Or precompute the GPU-heavy results into environment/data/, so the task runs on CPU.
+# gpus = 1
+# gpu_types = ["L4", "A100"]

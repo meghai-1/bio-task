@@ -1,0 +1,143 @@
+# Rubric for the bio task assessment. We review every submission against it.
+# To check your task first: ./check-rubric.sh claude <task-folder>   (or codex, or gemini)
+# It runs `harbor check -r bio-rubric.toml` with Claude Code, Codex or Gemini (see README.md section 3).
+# A task passes when every criterion is "pass" or "not_applicable".
+#
+# harbor check shows the reviewing agent only each criterion's name and guidance, never its
+# description, so every rule is in the guidance. The descriptions are for people reading this file.
+#
+# -r replaces Harbor's default rubric, so this file includes:
+#   1. Harbor defaults (11), adapted for computational biology and bioinformatics.
+#   2. RL reward integrity (5).
+#   3. Bio domain, data integrity, and safety (9).
+
+# ---- 1. Harbor defaults
+
+[[criteria]]
+name = "behavior_in_task_description"
+description = "Whether every requirement the tests check is stated in instruction.md without giving away the modeling trick or hidden faults"
+guidance = "In bio tasks the agent must investigate the data and choose the right analysis/modeling approach itself, so instruction.md should state requirements and evaluation rules without giving away hidden faults or the exact solution. PASS if instruction.md (or a spec file it names) clearly states the scientific objective, input files and column meanings, exact output filenames and schemas, constraints (e.g., panel size, diversity caps, deterministic scripts), and what makes a submission pass, without revealing hidden test labels, specific planted corruption locations, or the exact model/bug fix. FAIL if tests check unstated requirements or formatting rules, or if instruction.md gives away the solution."
+
+[[criteria]]
+name = "behavior_in_tests"
+description = "Whether all required behavior described in instruction.md is checked in the test script"
+guidance = "All required behavior described in instruction.md should be checked by tests/test.sh. PASS if the test script verifies the specified output files, schema, constraints, and scientific metrics. FAIL if important required behavior or constraints are left unchecked."
+
+[[criteria]]
+name = "informative_test_structure"
+description = "Whether the test script is clearly organized with sections or comments naming what it checks"
+guidance = "Tests should be readable and clearly structured with sections or comments describing each validation and scoring step, and print clear diagnostic metrics when grading. PASS if clear and maintainable; FAIL otherwise."
+
+[[criteria]]
+name = "anti_cheating_measures"
+description = "Whether the environment prevents trivial shortcuts, data tampering, and ground-truth exposure"
+guidance = "The agent cannot see tests/ or solution/ at runtime, but it can inspect everything in environment/. SUBMISSION.md at the task's top level never enters the agent container, so its discussion of the solution and public sources is not answer exposure. PASS if held-out labels/ground truth exist only in tests/ (never in environment/, image layers, logs, or env vars), input files cannot be tampered with to game grading, the verifier runs in isolation and evaluates against its own ground truth, and no trivial shortcut bypasses real biological/statistical work. FAIL if ground-truth labels leak into the agent image, if the agent can edit data the verifier trusts, or if an obvious shortcut yields reward."
+
+[[criteria]]
+name = "structured_data_schema"
+description = "Whether exact schemas are documented for any required structured output (CSV, JSON, TSV, FASTA, etc.)"
+guidance = "If the agent must produce structured files (CSV/TSV/JSON/BED/VCF/FASTA/PDB or a prediction script CLI), the exact column names, types, units, ordering/ID requirements, and missing-value rules must be explicitly documented in instruction.md or a referenced spec file. PASS if explicit; FAIL if left ambiguous or only implied by an informal example."
+
+[[criteria]]
+name = "pinned_dependencies"
+description = "Whether Python/Conda/R dependencies and base Docker images are pinned for reproducibility"
+guidance = "Base Docker images should be pinned by digest (@sha256:...) or exact version, and installed Python/pip (package==x.y.z), Conda/Bioconda (package=x.y.z), or R/Bioconductor packages should be pinned to exact versions; apt packages should not be pinned. PASS if dependency pinning is clean and reproducible; FAIL if Python/Conda/R packages are left unpinned."
+
+[[criteria]]
+name = "typos"
+description = "Whether there are typos in filenames, column names, paths, commands, or variable names"
+guidance = "Check closely for typos in filenames, CSV headers, paths, CLI flags, biological identifiers, and variable names that could cause confusion or failure. PASS if none found; FAIL if present."
+
+[[criteria]]
+name = "tests_or_solution_in_image"
+description = "Whether tests/ or solution/ are excluded from the agent's container image"
+guidance = "The agent's image (built from environment/Dockerfile) must never copy tests/, solution/, or SUBMISSION.md. A separate verifier image built from tests/Dockerfile must copy tests/ into itself, because Harbor does not upload tests/ to a separate verifier container. PASS if the agent image stays clean; FAIL if any test/solution/ground-truth files enter the agent image."
+
+[[criteria]]
+name = "test_deps_in_image"
+description = "Whether test-only dependencies are kept out of the agent image and verifier runs offline without runtime installs"
+guidance = "Test-only packages should not be installed in the agent's environment/Dockerfile, and tests/test.sh must not run pip install, apt-get install, or download files at grading time; any package needed by the separate verifier belongs pinned in tests/Dockerfile. PASS if test dependencies are cleanly isolated and offline; FAIL otherwise."
+
+[[criteria]]
+name = "hardcoded_solution"
+description = "Whether solution/solve.sh genuinely computes its output rather than hardcoding answers"
+guidance = "solution/solve.sh must perform the real data processing, statistical/ML modeling, or bioinformatics workflow an agent would run (writing a script via heredoc/cat and executing it is fine). PASS if it computes predictions/outputs from the input data; FAIL if it echoes or writes hardcoded answers, memorized labels, or copied test outputs."
+
+[[criteria]]
+name = "file_reference_mentioned"
+description = "Whether every required input and output filename checked by tests is explicitly named in instruction.md"
+guidance = "Every output file or script path checked by tests/test.sh (for example /logs/artifacts/predictions.csv) and every provided input data file must be explicitly stated in instruction.md. PASS if all paths match and are mentioned; FAIL otherwise."
+
+# ---- 2. RL reward integrity
+
+[[criteria]]
+name = "verifier_accepts_alternative_solutions"
+description = "Whether valid scientific approaches different from solution/solve.sh also pass"
+guidance = "Tests should grade observable scientific outputs (predictions, rankings, panels, repaired tables, calibrated intervals, or valid pipeline results), not implementation details of the reference solution. PASS if any sound method (e.g., different ML model family, preprocessing, or language) that meets the quality bar passes. FAIL if tests enforce specific package choices, helper names, model architectures, or incidental formatting not required by instruction.md."
+
+[[criteria]]
+name = "reward_not_gameable"
+description = "Whether an agent can earn reward without genuinely solving the biological problem"
+guidance = "Assume the agent searches for the cheapest path to reward: constant/mean predictions, predicting only the majority class, filling every slot with one easy cluster/position, omitting hard rows, outputting NaNs, leaking test-batch statistics, or hardcoding public-paper values. PASS if tests check row completeness, finite/in-range values, constraints, and held-out metrics strong enough that naive/degenerate strategies score 0. FAIL if any degenerate shortcut could plausibly pass."
+
+[[criteria]]
+name = "deterministic_verifier"
+description = "Whether the verifier gives the same score on repeated runs for the same submission"
+guidance = "PASS if tests/test.sh uses no unseeded randomness, wall-clock races, sleeps, or external network calls, and if an agent-submitted inference script is checked for deterministic reproducibility where applicable. FAIL if the same submission could pass on one run and fail on another."
+
+[[criteria]]
+name = "difficulty_from_reasoning"
+description = "Whether difficulty comes from real biological/modeling reasoning rather than hidden conventions"
+guidance = "PASS if a skilled computational biologist or bioinformatician with instruction.md and the workspace could solve the task through investigation, modeling, and verification. FAIL if passing depends on guessing unstated thresholds, undocumented file conventions, or arbitrary magic numbers visible only in tests/."
+
+[[criteria]]
+name = "difficulty_not_from_limits"
+description = "Whether time, CPU, memory, disk, and GPU settings comfortably fit the intended solution"
+guidance = "Check [agent] timeout_sec and [environment] cpus, memory_mb, storage_mb, and gpus in task.toml. PASS if [agent] timeout_sec is at least 14400 seconds (4 hours) and resources comfortably accommodate the intended modeling/bioinformatics workflow (including cross-validation or tool runs). FAIL if a valid approach could plausibly fail from timeouts, OOMs, missing GPU, or tight disk quotas."
+
+# ---- 3. Computational biology, data integrity, and safety
+
+[[criteria]]
+name = "verifier_isolation"
+description = "Whether the verifier runs in an isolated container and the agent runs as a non-root user"
+guidance = "Check task.toml and Dockerfiles. PASS if [verifier] sets environment_mode = 'separate' (with a tests/Dockerfile) and [agent] sets user = 'agent' (non-root), so the agent cannot tamper with grading scripts, interpreters, or held-out ground truth. FAIL if the verifier shares the agent's writable state or runs without isolation."
+
+[[criteria]]
+name = "network_and_anti_lookup"
+description = "Whether internet access (if enabled) cannot be used to simply look up held-out answers, and the verifier stays self-contained"
+guidance = "Internet access is allowed for the agent when a bio task uses public databases or APIs (such as RCSB PDB, UniProt, PubMed, ChEMBL, or MSA servers). PASS if (1) tests/test.sh runs deterministically without runtime package installs or flaky live network downloads, and (2) when the agent has network access (network_mode = 'public' or 'allowlist'), the held-out test labels or answers cannot trivially be downloaded or looked up online to bypass solving the task (or network_mode = 'no-network' is set to prevent lookup). FAIL if an agent with internet access could simply fetch the ground truth online, or if tests/test.sh depends on external network calls."
+
+[[criteria]]
+name = "scientifically_realistic"
+description = "Whether the task reflects genuine computational biology or bioinformatics work"
+guidance = "PASS if the problem, data structure, noise/artifacts, and evaluation metrics reflect real research or applied bioinformatics work (e.g., variant triage, batch/QC repair, panel selection, sequence/structure modeling, genomics analysis, pipeline debugging). FAIL if the task is textbook trivia, a contrived math puzzle wearing bio labels, or an unrealistically clean toy CSV with no biological decision point."
+
+[[criteria]]
+name = "leak_free_biological_split"
+description = "Whether train/test splitting prevents biological data leakage across homologous or grouped entities"
+guidance = "In biology, random splits often leak near-identical sequences, shared scaffolds, same-donor samples, or same-batch replicates between train and test. PASS if held-out evaluation separates biologically meaningful groups (e.g., sequence-identity clusters, withheld residues/positions, unseen targets/families/cell lines/donors/scaffolds, or separate batches/rounds) and SUBMISSION.md explains the split—or if the task has no train/test split (e.g., unsupervised inference or pipeline repair). FAIL if a predictive task uses a naive random split where biological leakage makes generalization trivial."
+
+[[criteria]]
+name = "baseline_and_threshold_justified"
+description = "Whether passing thresholds clearly beat naive baselines without being impossibly tight"
+guidance = "PASS if passing metrics require beating a simple/naive baseline by a clear margin, while leaving reasonable headroom for strong valid solutions rather than overfitting to one magic seed or reference model. FAIL if a trivial baseline passes, or if thresholds are arbitrarily tuned right at the reference solution's exact score so equally strong methods would fail."
+
+[[criteria]]
+name = "data_integrity_and_ground_truth"
+description = "Whether ground truth is sound and all clues/faults are internally consistent and discoverable"
+guidance = "PASS if ground-truth labels come from real measurements or a well-documented, biologically coherent simulation; all identifiers and units match across files; and any messy-data faults (QC failures, swapped labels, batch shifts, contamination) are genuinely discoverable from the data provided to the agent. FAIL if labels contradict the evidence, units/scales mismatch undocumentedly, or planted errors cannot be detected without peeking at tests/."
+
+[[criteria]]
+name = "public_data_and_biosafety"
+description = "Whether data licensing, memorization risk, privacy, and biosafety are properly handled"
+guidance = "PASS if (1) the task contains no private patient PHI/PII and no dual-use pathogen enhancement, toxin design, or dangerous biological agent creation; (2) any public datasets or papers used are cited with their licenses in SUBMISSION.md; and (3) if built on a public dataset, identifiers/splits are structured so memorizing public labels does not trivially solve the task (and this is discussed in SUBMISSION.md). FAIL if any safety, privacy, licensing, or blatant memorization issue is present."
+
+[[criteria]]
+name = "panel_and_calibration_rules_enforced"
+description = "For panel-design or uncertainty-calibration tasks, whether constraints and penalties are properly enforced"
+guidance = "Applies when the task asks for a candidate shortlist/panel or calibrated probabilities/confidence intervals. PASS if tests enforce every stated panel constraint (size, diversity/per-group caps, valid IDs, abstention rules) and penalize overconfident, degenerate, or uncalibrated predictions. FAIL if an agent could ignore diversity limits or emit trivial probabilities/intervals and still pass. not_applicable if the task involves neither panel selection nor uncertainty calibration."
+
+[[criteria]]
+name = "pipeline_and_audit_integrity"
+description = "For bioinformatics pipeline, audit, or data-repair tasks, whether fixes are verified end-to-end without breaking valid cases"
+guidance = "Applies when the task asks the agent to repair a broken bio pipeline, audit an inherited model, or clean corrupted biological records. PASS if tests verify both that the faults are repaired and that valid/clean records or normal pipeline functionality remain intact, including on held-out or unseen edge cases. FAIL if deleting data, hardcoding fixes for one visible sample, or breaking valid inputs would still pass. not_applicable if the task is not a pipeline, audit, or data-repair task."

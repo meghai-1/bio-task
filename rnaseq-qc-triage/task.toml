@@ -1,0 +1,25 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "bio/rnaseq-qc-triage"
+version = "1.0.0"
+description = "Repair spreadsheet-corrupted gene symbols, detect and resolve a sample swap using sex-chromosome markers, normalize library-depth bias, and identify differentially expressed genes."
+authors = []
+keywords = ["bioinformatics", "rna-seq", "differential-expression", "data-repair", "qc"]
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 14400.0
+user = "agent"
+network_mode = "no-network"
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+os = "linux"
+cpus = 2
+memory_mb = 4096

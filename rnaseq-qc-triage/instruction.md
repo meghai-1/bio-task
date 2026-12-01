@@ -18,7 +18,7 @@ gene_id,log2_fc,padj,is_significant
 ### Analysis & Formatting Rules
 1. Include all 250 canonical `gene_id` entries from `gene_annotations.csv` (one row per gene, no duplicates, no missing values).
 2. Reconcile all gene identifiers and aggregate counts per canonical `gene_id`.
-3. Ensure only valid, high-quality biological samples and verified sample annotations are included in the cohort comparison.
+3. Remove degraded outlier libraries (<20% of median total read count) and resolve sample sex/cohort swaps by verifying reported_sex against XIST and chrY expression before differential expression.
 4. Compute each gene's effective captured exonic length (in bp) by intersecting its 1-based inclusive exonic coordinates (`start_1based`, `end_1based`) with the 0-based half-open capture intervals in `capture_targets.bed`, and normalize raw counts using Transcripts Per Million (`RPK = count / (captured_bp / 1000)`, `TPM = RPK / sum(RPK) * 1e6`) followed by `log2(TPM + 1)` transformation.
 5. Adjust `log2(TPM + 1)` values for technical `batch` effects by aligning each batch's per-gene mean to the overall per-gene mean across valid samples.
 6. Compute `log2_fc` as `mean(adjusted_log2_TPM in treatment) - mean(adjusted_log2_TPM in control)`.

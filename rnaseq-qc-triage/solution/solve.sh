@@ -22,9 +22,9 @@ for _, g in genes.iterrows():
 genes["captured_bp"] = genes["gene_id"].map(eff_lengths)
 
 excel_map = {
-    "1-Sep": "SEPT1", "2-Sep": "SEPT2", "3-Sep": "SEPT3", "4-Sep": "SEPT4",
-    "5-Sep": "SEPT5", "6-Sep": "SEPT6", "7-Sep": "SEPT7", "8-Sep": "SEPT8",
-    "1-Mar": "MARCH1", "2-Mar": "MARCH2", "1-Dec": "DEC1",
+    **{f"{i}-Sep": f"SEPT{i}" for i in range(1, 16)},
+    **{f"{i}-Mar": f"MARCH{i}" for i in range(1, 12)},
+    "1-Dec": "DEC1",
 }
 counts["gene_id"] = counts["gene_symbol"].astype(str).str.strip().replace(excel_map)
 sample_cols = [c for c in counts.columns if c not in ("gene_symbol", "gene_id")]

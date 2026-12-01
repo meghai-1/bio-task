@@ -73,7 +73,7 @@ recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
 
 print(f"Pearson={pearson:.4f}, RMSE={rmse:.4f}, Precision={precision:.4f}, Recall={recall:.4f}")
 
-if pearson < 0.98 or rmse > 0.15 or precision < 0.90 or recall < 0.90:
+if pearson < 0.99 or rmse > 0.10 or precision < 0.92 or recall < 0.92:
     fail("Metrics below passing thresholds")
 
 print("PASS: All differential expression and QC repair checks passed.")

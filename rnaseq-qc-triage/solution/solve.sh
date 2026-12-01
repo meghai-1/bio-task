@@ -1,91 +1,77 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
-
+mkdir -p /logs/artifacts
 python3 - <<'PY'
 import numpy as np
 import pandas as pd
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
-counts = pd.read_csv("/home/agent/data/raw_counts.csv")
+genes = pd.read_csv("/home/agent/data/gene_annotations.csv")
+bed = pd.read_csv("/home/agent/data/capture_targets.bed", sep="\t", names=["chrom", "start_0based", "end_0based", "region_id"])
 meta = pd.read_csv("/home/agent/data/sample_metadata.csv")
-annot = pd.read_csv("/home/agent/data/gene_annotations.csv")
-bed = pd.read_csv(
-    "/home/agent/data/capture_targets.bed",
-    sep="\t",
-    names=["chrom", "start_0based", "end_0based", "region_id"],
-)
+counts = pd.read_csv("/home/agent/data/raw_counts.csv")
 
-canonical_set = set(annot["gene_id"])
-month_map = {"Sep": "SEPT", "Mar": "MARCH", "Dec": "DEC", "Oct": "OCT"}
+eff_lengths = {}
+for _, g in genes.iterrows():
+    g_start0, g_end0 = int(g["start_1based"]) - 1, int(g["end_1based"])
+    sub = bed[bed["chrom"] == g["chrom"]]
+    ov = sum(max(0, min(g_end0, int(b["end_0based"])) - max(g_start0, int(b["start_0based"]))) for _, b in sub.iterrows())
+    eff_lengths[g["gene_id"]] = ov if ov > 0 else int(g["exon_length_bp"])
 
-def repair_symbol(sym: str) -> str:
-    if sym in canonical_set:
-        return sym
-    parts = sym.split("-")
-    if len(parts) == 2 and parts[1] in month_map:
-        candidate = f"{month_map[parts[1]]}{parts[0]}"
-        if candidate in canonical_set:
-            return candidate
-    return sym
+genes["captured_bp"] = genes["gene_id"].map(eff_lengths)
 
-counts["gene_id"] = counts["gene_symbol"].map(repair_symbol)
-counts = counts.drop(columns=["gene_symbol"]).set_index("gene_id").loc[annot["gene_id"]]
+excel_map = {
+    "1-Sep": "SEPT1", "2-Sep": "SEPT2", "3-Sep": "SEPT3", "4-Sep": "SEPT4",
+    "5-Sep": "SEPT5", "6-Sep": "SEPT6", "7-Sep": "SEPT7", "8-Sep": "SEPT8",
+    "1-Mar": "MARCH1", "2-Mar": "MARCH2", "1-Dec": "DEC1",
+}
+counts["gene_id"] = counts["gene_symbol"].astype(str).str.strip().replace(excel_map)
+sample_cols = [c for c in counts.columns if c not in ("gene_symbol", "gene_id")]
+agg = counts.groupby("gene_id", as_index=True)[sample_cols].sum().reindex(genes["gene_id"]).fillna(0.0)
 
-merged_coords = annot.merge(bed, left_on=["chrom", "end_1based"], right_on=["chrom", "end_0based"])
-assert len(merged_coords) == len(annot), "Coordinate alignment mismatch"
-assert ((merged_coords["start_1based"] - 1) == merged_coords["start_0based"]).all()
+lib_sizes = agg.sum(axis=0)
+valid_samples = lib_sizes[lib_sizes >= 0.20 * lib_sizes.median()].index.tolist()
+agg = agg[valid_samples]
+meta = meta[meta["sample_id"].isin(valid_samples)].copy().set_index("sample_id")
 
-# Exclude severely degraded libraries (>70% zeros or <20% of median library depth)
-lib_sizes = counts.sum(axis=0)
-zero_frac = (counts == 0).mean(axis=0)
-median_lib = float(lib_sizes.median())
-valid_samples = [
-    sid for sid in counts.columns
-    if (zero_frac[sid] <= 0.70) and (lib_sizes[sid] >= 0.20 * median_lib)
-]
-counts = counts[valid_samples]
-meta = meta[meta["sample_id"].isin(valid_samples)].set_index("sample_id")
+y_genes = genes.loc[genes["chrom"] == "chrY", "gene_id"].tolist()
+for sid in valid_samples:
+    xist_val = agg.loc["XIST", sid] if "XIST" in agg.index else 0.0
+    y_val = agg.loc[y_genes, sid].sum() if y_genes else 0.0
+    meta.loc[sid, "verified_sex"] = "F" if xist_val > y_val else "M"
 
-# Sex-chromosome marker QC to detect and fix sample metadata swap
-inferred_sex = {}
-for sid in meta.index:
-    xist = counts.loc["XIST", sid]
-    ymark = counts.loc["RPS4Y1", sid] + counts.loc["KDM5D", sid]
-    inferred_sex[sid] = "F" if xist > ymark else "M"
+swapped = meta.index[meta["verified_sex"] != meta["reported_sex"]].tolist()
+if len(swapped) == 2:
+    s_a, s_b = swapped[0], swapped[1]
+    meta.loc[s_a, "condition"], meta.loc[s_b, "condition"] = meta.loc[s_b, "condition"], meta.loc[s_a, "condition"]
 
-mismatched = [sid for sid in meta.index if inferred_sex[sid] != meta.loc[sid, "reported_sex"]]
-if len(mismatched) == 2:
-    s_a, s_b = mismatched[0], mismatched[1]
-    meta.loc[s_a, ["condition", "reported_sex"]], meta.loc[s_b, ["condition", "reported_sex"]] = (
-        meta.loc[s_b, ["condition", "reported_sex"]].values.copy(),
-        meta.loc[s_a, ["condition", "reported_sex"]].values.copy(),
-    )
-
-# TPM normalization using exon_length_bp
-exon_kb = annot.set_index("gene_id").loc[counts.index, "exon_length_bp"] / 1000.0
-rpk = counts.div(exon_kb, axis=0)
+kb = genes.set_index("gene_id")["captured_bp"] / 1000.0
+rpk = agg.div(kb, axis=0)
 tpm = rpk.div(rpk.sum(axis=0), axis=1) * 1e6
 log_tpm = np.log2(tpm + 1.0)
 
-ctrl_samples = meta[meta["condition"] == "control"].index.tolist()
-trt_samples = meta[meta["condition"] == "treatment"].index.tolist()
+grand_mean = log_tpm.mean(axis=1)
+adj_log_tpm = log_tpm.copy()
+for _, grp in meta.groupby("batch"):
+    b_sids = grp.index.tolist()
+    adj_log_tpm[b_sids] = log_tpm[b_sids].sub(log_tpm[b_sids].mean(axis=1) - grand_mean, axis=0)
+
+ctrl_samples = meta.index[meta["condition"] == "control"].tolist()
+trt_samples = meta.index[meta["condition"] == "treatment"].tolist()
 
 lfcs, pvals = [], []
-for gid in log_tpm.index:
-    c_vals = log_tpm.loc[gid, ctrl_samples].values
-    t_vals = log_tpm.loc[gid, trt_samples].values
+for gid in adj_log_tpm.index:
+    c_vals, t_vals = adj_log_tpm.loc[gid, ctrl_samples].values, adj_log_tpm.loc[gid, trt_samples].values
     lfcs.append(float(np.mean(t_vals) - np.mean(c_vals)))
     _, pval = stats.ttest_ind(t_vals, c_vals, equal_var=False)
-    pvals.append(float(pval))
+    pvals.append(1.0 if np.isnan(pval) else float(pval))
 
 _, padj, _, _ = multipletests(pvals, method="fdr_bh")
-
-out = pd.DataFrame({
-    "gene_id": log_tpm.index,
+pd.DataFrame({
+    "gene_id": adj_log_tpm.index,
     "log2_fc": np.round(lfcs, 6),
     "padj": np.round(padj, 8),
     "is_significant": [int((abs(l) >= 1.0) and (p < 0.05)) for l, p in zip(lfcs, padj)],
-})
-out.to_csv("/logs/artifacts/de_results.csv", index=False)
+}).to_csv("/logs/artifacts/de_results.csv", index=False)
 PY

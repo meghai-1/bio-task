@@ -1,0 +1,12 @@
+timestamp=2026-12-01T05:12:11.416Z level=INFO run=ed4bacfd message="creating instance" directory=/home/agent
+timestamp=2026-12-01T05:12:11.417Z level=INFO run=ed4bacfd message=fromDirectory directory=/home/agent
+timestamp=2026-12-01T05:12:11.423Z level=INFO run=ed4bacfd message=bootstrapping directory=/home/agent
+timestamp=2026-12-01T05:12:11.426Z level=INFO run=ed4bacfd message=loading path=/home/agent/.config/opencode/config.json
+timestamp=2026-12-01T05:12:11.429Z level=INFO run=ed4bacfd message=loading path=/home/agent/.config/opencode/opencode.json
+timestamp=2026-12-01T05:12:11.434Z level=INFO run=ed4bacfd message=loading path=/home/agent/.config/opencode/opencode.jsonc
+timestamp=2026-12-01T05:12:11.591Z level=INFO run=ed4bacfd message="all LSPs are disabled"
+timestamp=2026-12-01T05:12:11.592Z level=INFO run=ed4bacfd message="all formatters are disabled"
+timestamp=2026-12-01T05:12:11.592Z level=INFO run=ed4bacfd message=init
+timestamp=2026-12-01T05:12:11.710Z level=INFO run=ed4bacfd message=created id=ses_dcffb7d41ffeQFY3AA0f0xe6SU slug=neon-cabin version=1.19.6 projectID=global directory=/home/agent path=home/agent workspaceID=undefined parentID=undefined title="New session - 2026-12-01T05:12:11.710Z" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1796101931710 time.updated=1796101931710
+timestamp=2026-12-01T05:12:11.728Z level=INFO run=ed4bacfd message="event connected"
+timestamp=2026-12-01T05:12:11.792Z level=INFO run=ed4bacfd message=loop session.id=ses_dcffb7d41ffeQFY3AA0f0xe6SU step=0

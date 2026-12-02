@@ -1,0 +1,61 @@
+Traceback (most recent call last):
+  File "/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/single_step.py", line 76, in _run_agent
+    await self._run_agent_phase(
+    ...<5 lines>...
+    )
+  File "/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 769, in _run_agent_phase
+    await asyncio.wait_for(
+    ...<6 lines>...
+    )
+  File "/home/meghai/miniconda3/lib/python3.14/asyncio/tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/agents/installed/base.py", line 194, in wrapper
+    return await fn(self, instruction, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/agents/installed/opencode.py", line 908, in run
+    await self.exec_as_agent(
+    ...<12 lines>...
+    )
+  File "/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/agents/installed/base.py", line 1081, in exec_as_agent
+    return await self._exec(
+           ^^^^^^^^^^^^^^^^^
+        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/agents/installed/base.py", line 1048, in _exec
+    raise self._classify_exec_error(command, result)
+harbor.agents.installed.base.ApiRateLimitError: Command failed (exit 1): [ -f ~/.nvm/nvm.sh ] && . ~/.nvm/nvm.sh; opencode --model=openrouter/google/gemini-4-neon run --format=json --thinking --dangerously-skip-permissions -- '# Transcriptomic Differential Expression & Quality Control Triage
+
+You are analyzing a bulk capture-based RNA-seq dataset comparing **treatment** versus **control** cohorts across 24 samples and 250 target genes. Perform appropriate data hygiene and sample/gene quality control before running differential expression.
+
+## Input Files (Read-Only in `/home/agent/data/`)
+1. `/home/agent/data/raw_counts.csv` — Raw integer gene-level read counts (`gene_symbol` column followed by sample columns `S01` through `S24`).
+2. `/home/agent/data/sample_metadata.csv` — Sample annotations (`sample_id`, `condition` [`control` or `treatment`], `reported_sex` [`F` or `M`], and `batch`).
+3. `/home/agent/data/gene_annotations.csv` — Canonical gene reference (`gene_id`, `chrom`, `start_1based`, `end_1based`, `exon_length_bp`).
+4. `/home/agent/data/capture_targets.bed` — Tab-separated 0-based half-open BED file (`chrom`, `start_0based`, `end_0based`, `region_id`) defining the captured exonic regions corresponding to `gene_annotations.csv`.
+
+## Environment & Tools
+* Offline environment (`no-network`). Python 3.12 is installed with `numpy`, `pandas`, `scipy`, and `statsmodels`.
+
+## Required Analysis & Deliverable
+Write your final results to `/logs/artifacts/de_results.csv` with the exact header:
+gene_id,log2_fc,padj,is_significant
+
+### Analysis & Formatting Rules
+1. Include all 250 canonical `gene_id` entries from `gene_annotations.csv` (one row per gene, no duplicates, no missing values).
+2. Ensure only valid, high-quality biological samples and verified sample annotations are included in the cohort comparison.
+3. Normalize raw counts for exonic transcript length (`exon_length_bp` in kilobases) and sequencing depth using Transcripts Per Million (`RPK = count / (exon_length_bp / 1000)`, `TPM = RPK / sum(RPK) * 1e6`) followed by `log2(TPM + 1)` transformation.
+4. Compute `log2_fc` as `mean(log2(TPM + 1) in treatment) - mean(log2(TPM + 1) in control)`.
+5. Compute two-sided Welch'"'"'s t-test p-values across `log2(TPM + 1)` values between `treatment` and `control` and adjust for multiple testing using Benjamini-Hochberg FDR (`padj`).
+6. Set `is_significant` to `1` if `abs(log2_fc) >= 1.0` and `padj < 0.05`, and `0` otherwise.
+
+## Passing Criteria
+* Exact schema and all 250 canonical `gene_id`s present.
+* `log2_fc` Pearson correlation >= 0.98 and RMSE <= 0.15 against ground truth.
+* `is_significant` precision >= 0.90 and recall >= 0.90.
+' 2>&1 </dev/null | stdbuf -oL tee /logs/agent/opencode.txt
+stdout: {"type":"error","timestamp":1796104446523,"sessionID":"ses_dcfd52690ffeKQ5JBf8viNIhTs","error":{"name":"APIError","data":{"message":"This request requires more credits, or fewer max_tokens. You requested up to 32000 tokens, but can only afford 24413. ... [1467 chars truncated] ... d; Secure; Path=/; Domain=openrouter.ai; Expires=Tue, 01 Dec 2026 06:24:06 GMT"},"responseBody":"{\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 32000 tokens, but can only afford 24413. To increase, visit https://openrouter.ai/workspaces/env/keys/12a48064fe340e5fa6c6738b0d692fa8264b2dd78e7b3db95be6bf8c6540a87e and adjust the key's total limit\",\"code\":402,\"metadata\":{\"limit_source\":\"openrouter_key_limit\",\"remedy_hint\":\"Raise or remove this API key's usage limit at https://openrouter.ai/settings/keys, or use a key without a limit.\",\"provider_name\":null}},\"user_id\":\"user_36nu1M5LJqU5Erz4YhsjGchL2Tu\"}","metadata":{"url":"https://openrouter.ai/api/v1/chat/completions"}}}}
+
+stderr: None

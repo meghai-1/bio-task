@@ -1,0 +1,64 @@
+Traceback (most recent call last):
+  File "/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 609, in run
+    await self._run()
+  File "/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/single_step.py", line 51, in _run
+    await self._run_verifier()
+  File "/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/single_step.py", line 98, in _run_verifier
+    self.result.verifier_result = await self._run_separate_verifier(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 1037, in _run_separate_verifier
+    async with self._separate_verifier_env(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        definition,
+        ^^^^^^^^^^^
+        key=key,
+        ^^^^^^^^
+        plan=plan,
+        ^^^^^^^^^^
+    ) as target_env:
+    ^
+  File "/home/meghai/miniconda3/lib/python3.14/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 1119, in _separate_verifier_env
+    await env.start(force_build=False)
+  File "/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 1065, in start
+    await self._run_docker_compose_command(["build"])
+  File "/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 765, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment rnaseq-qc-triage. Command: docker compose --project-name rnaseq-qc-triage__sgjquab__verifier__trial --project-directory /home/meghai/bio-task/rnaseq-qc-triage/tests -f /tmp/tmpo13fjqun/rnaseq-qc-triage__sgjquAb__verifier__trial-docker-compose-resources.json -f /home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpimoq871i/docker-compose-environment.json -f /tmp/tmpkiauvfy5/docker-compose-mounts.json -f /home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-egress-control.yaml -f /tmp/tmp1zp8_q99/docker-compose-egress-control-services.json build. Return code: 1. Stdout:  Image rnaseq-qc-triage__sgjquab__verifier__trial-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 602B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 193B done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 ERROR: error getting credentials - err: exit status 1, out: ``
+------
+ > resolve image config for docker-image://docker.io/docker/dockerfile:1:
+------
+<3>WSL (65044 - ) ERROR: UtilAcceptVsock:273: accept4 failed 110
+
+Dockerfile:1
+
+--------------------
+
+   1 | >>> # syntax=docker/dockerfile:1
+
+   2 |     FROM python:3.12-slim@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159
+
+   3 |     
+
+--------------------
+
+failed to solve: error getting credentials - err: exit status 1, out: ``
+
+. Stderr: None. 

@@ -1,0 +1,46 @@
+{
+    "task": {
+        "path": "rnaseq-qc-triage"
+    },
+    "trial_name": "rnaseq-qc-triage__4U6nTmu",
+    "trials_dir": "jobs/2026-12-01__13-41-55",
+    "agent": {
+        "name": "opencode",
+        "model_name": "openrouter/google/gemini-4-neon",
+        "extra_allowed_hosts": [
+            "openrouter.ai"
+        ],
+        "kwargs": {
+            "version": "1.19.6",
+            "opencode_config": {
+                "snapshot": false,
+                "provider": {
+                    "openrouter": {
+                        "models": {
+                            "google/gemini-4-neon": {
+                                "limit": {
+                                    "context": 1048576,
+                                    "output": 65536
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "extra_allowed_hosts": [
+            "deb.debian.org",
+            "archive.ubuntu.com",
+            "security.ubuntu.com",
+            "ports.ubuntu.com",
+            "github.com",
+            "raw.githubusercontent.com",
+            "nodejs.org",
+            "registry.npmjs.org"
+        ]
+    },
+    "job_id": "e9ba99f3-eadb-4345-9422-4078d5d7c3d6"
+}

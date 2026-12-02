@@ -1,0 +1,26 @@
+timestamp=2026-12-01T13:02:42.217Z level=INFO run=f0e20ed8 message="creating instance" directory=/home/agent
+timestamp=2026-12-01T13:02:42.219Z level=INFO run=f0e20ed8 message=fromDirectory directory=/home/agent
+timestamp=2026-12-01T13:02:42.226Z level=INFO run=f0e20ed8 message=bootstrapping directory=/home/agent
+timestamp=2026-12-01T13:02:42.230Z level=INFO run=f0e20ed8 message=loading path=/home/agent/.config/opencode/config.json
+timestamp=2026-12-01T13:02:42.230Z level=INFO run=f0e20ed8 message=loading path=/home/agent/.config/opencode/opencode.json
+timestamp=2026-12-01T13:02:42.237Z level=INFO run=f0e20ed8 message=loading path=/home/agent/.config/opencode/opencode.jsonc
+timestamp=2026-12-01T13:02:42.475Z level=INFO run=f0e20ed8 message="all LSPs are disabled"
+timestamp=2026-12-01T13:02:42.476Z level=INFO run=f0e20ed8 message="all formatters are disabled"
+timestamp=2026-12-01T13:02:42.476Z level=INFO run=f0e20ed8 message=init
+timestamp=2026-12-01T13:02:42.611Z level=INFO run=f0e20ed8 message=created id=ses_dce4cb84cffePSeh03P4DUvwx2 slug=shiny-panda version=1.19.6 projectID=global directory=/home/agent path=home/agent workspaceID=undefined parentID=undefined title="New session - 2026-12-01T13:02:42.611Z" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1796130162611 time.updated=1796130162611
+timestamp=2026-12-01T13:02:42.619Z level=INFO run=f0e20ed8 message="event connected"
+timestamp=2026-12-01T13:02:42.666Z level=INFO run=f0e20ed8 message=loop session.id=ses_dce4cb84cffePSeh03P4DUvwx2 step=0
+timestamp=2026-12-01T13:02:43.589Z level=ERROR run=f0e20ed8 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/api.json) (cause: TypeError: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()))])"
+timestamp=2026-12-01T13:02:43.650Z level=INFO run=f0e20ed8 message="shell tool using shell" shell=/usr/bin/bash
+timestamp=2026-12-01T13:02:43.661Z level=INFO run=f0e20ed8 message=init count=1
+timestamp=2026-12-01T13:02:43.672Z level=INFO run=f0e20ed8 message=stream providerID=openrouter modelID=google/gemini-nano-banana-2.1 session.id=ses_dce4cb84cffePSeh03P4DUvwx2 small=true agent=title mode=primary
+timestamp=2026-12-01T13:02:43.687Z level=INFO run=f0e20ed8 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-nano-banana-2.1
+timestamp=2026-12-01T13:02:43.898Z level=WARN run=f0e20ed8 message="failed to initialize fff" error="Failed to init file picker: Can not run certain FFF features in a file system root or home directories. Consider smaller per-project directories."
+timestamp=2026-12-01T13:02:43.932Z level=INFO run=f0e20ed8 message="watcher backend" directory=/home/agent platform=linux backend=inotify
+timestamp=2026-12-01T13:02:43.948Z level=INFO run=f0e20ed8 message="project copy refresh started" projectID=global
+timestamp=2026-12-01T13:02:43.950Z level=INFO run=f0e20ed8 message="project copy refresh done" projectID=global updated=[] removed=[]
+timestamp=2026-12-01T13:02:43.987Z level=INFO run=f0e20ed8 message="booting location services" directory=/home/agent workspaceID=undefined
+timestamp=2026-12-01T13:02:44.209Z level=INFO run=f0e20ed8 message=process session.id=ses_dce4cb84cffePSeh03P4DUvwx2 messageID=msg_231b34bb0001qcKXBfccjnacPP
+timestamp=2026-12-01T13:02:44.210Z level=INFO run=f0e20ed8 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dce4cb84cffePSeh03P4DUvwx2 small=false agent=build mode=primary
+timestamp=2026-12-01T13:02:44.213Z level=INFO run=f0e20ed8 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T13:02:44.412Z level=ERROR run=f0e20ed8 message="stream error" providerID=openrouter modelID=google/gemini-nano-banana-2.1 session.id=ses_dce4cb84cffePSeh03P4DUvwx2 small=true agent=title mode=primary error.error="AI_APICallError: Missing Authentication header"

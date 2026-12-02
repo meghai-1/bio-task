@@ -1,0 +1,55 @@
+{
+    "id": "53ccbde4-b13c-4069-b3ef-56592b4ffd85",
+    "started_at": "2026-12-01T05:01:49.833360",
+    "updated_at": "2026-12-01T05:20:53.226676",
+    "finished_at": "2026-12-01T05:20:53.226676",
+    "n_total_trials": 5,
+    "stats": {
+        "n_completed_trials": 5,
+        "n_errored_trials": 5,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "opencode__google/gemini-4-neon__adhoc": {
+                "n_trials": 5,
+                "n_errors": 5,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {
+                    "2": 0.0,
+                    "4": 0.0,
+                    "5": 0.0
+                },
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "rnaseq-qc-triage__mNdsETi",
+                            "rnaseq-qc-triage__rHcKQzm",
+                            "rnaseq-qc-triage__mkHQEch",
+                            "rnaseq-qc-triage__R8KRyv3",
+                            "rnaseq-qc-triage__hjh3MH4"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "ApiRateLimitError": [
+                        "rnaseq-qc-triage__mNdsETi",
+                        "rnaseq-qc-triage__rHcKQzm",
+                        "rnaseq-qc-triage__mkHQEch",
+                        "rnaseq-qc-triage__R8KRyv3",
+                        "rnaseq-qc-triage__hjh3MH4"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

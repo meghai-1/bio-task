@@ -1,0 +1,26 @@
+timestamp=2026-12-01T05:46:10.919Z level=INFO run=423d84a8 message="creating instance" directory=/home/agent
+timestamp=2026-12-01T05:46:10.920Z level=INFO run=423d84a8 message=fromDirectory directory=/home/agent
+timestamp=2026-12-01T05:46:10.926Z level=INFO run=423d84a8 message=bootstrapping directory=/home/agent
+timestamp=2026-12-01T05:46:10.931Z level=INFO run=423d84a8 message=loading path=/home/agent/.config/opencode/config.json
+timestamp=2026-12-01T05:46:10.932Z level=INFO run=423d84a8 message=loading path=/home/agent/.config/opencode/opencode.json
+timestamp=2026-12-01T05:46:10.938Z level=INFO run=423d84a8 message=loading path=/home/agent/.config/opencode/opencode.jsonc
+timestamp=2026-12-01T05:46:11.123Z level=INFO run=423d84a8 message="all LSPs are disabled"
+timestamp=2026-12-01T05:46:11.124Z level=INFO run=423d84a8 message="all formatters are disabled"
+timestamp=2026-12-01T05:46:11.124Z level=INFO run=423d84a8 message=init
+timestamp=2026-12-01T05:46:11.357Z level=INFO run=423d84a8 message=created id=ses_dcfdc5de3ffeG3KUoo56d7wWy5 slug=lucky-falcon version=1.19.6 projectID=global directory=/home/agent path=home/agent workspaceID=undefined parentID=undefined title="New session - 2026-12-01T05:46:11.357Z" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1796103971357 time.updated=1796103971357
+timestamp=2026-12-01T05:46:11.366Z level=INFO run=423d84a8 message="event connected"
+timestamp=2026-12-01T05:46:11.470Z level=INFO run=423d84a8 message=loop session.id=ses_dcfdc5de3ffeG3KUoo56d7wWy5 step=0
+timestamp=2026-12-01T05:46:12.782Z level=ERROR run=423d84a8 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/api.json) (cause: TypeError: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()))])"
+timestamp=2026-12-01T05:46:12.832Z level=INFO run=423d84a8 message="shell tool using shell" shell=/usr/bin/bash
+timestamp=2026-12-01T05:46:12.842Z level=INFO run=423d84a8 message=init count=1
+timestamp=2026-12-01T05:46:12.858Z level=INFO run=423d84a8 message=stream providerID=openrouter modelID=google/gemini-nano-banana-2.1 session.id=ses_dcfdc5de3ffeG3KUoo56d7wWy5 small=true agent=title mode=primary
+timestamp=2026-12-01T05:46:12.873Z level=INFO run=423d84a8 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-nano-banana-2.1
+timestamp=2026-12-01T05:46:12.942Z level=WARN run=423d84a8 message="failed to initialize fff" error="Failed to init file picker: Can not run certain FFF features in a file system root or home directories. Consider smaller per-project directories."
+timestamp=2026-12-01T05:46:12.960Z level=INFO run=423d84a8 message="watcher backend" directory=/home/agent platform=linux backend=inotify
+timestamp=2026-12-01T05:46:12.972Z level=INFO run=423d84a8 message="project copy refresh started" projectID=global
+timestamp=2026-12-01T05:46:12.974Z level=INFO run=423d84a8 message="project copy refresh done" projectID=global updated=[] removed=[]
+timestamp=2026-12-01T05:46:13.005Z level=INFO run=423d84a8 message="booting location services" directory=/home/agent workspaceID=undefined
+timestamp=2026-12-01T05:46:13.344Z level=INFO run=423d84a8 message=process session.id=ses_dcfdc5de3ffeG3KUoo56d7wWy5 messageID=msg_23023a7d5001pSZGhhTC2g10jj
+timestamp=2026-12-01T05:46:13.345Z level=INFO run=423d84a8 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcfdc5de3ffeG3KUoo56d7wWy5 small=false agent=build mode=primary
+timestamp=2026-12-01T05:46:13.348Z level=INFO run=423d84a8 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T05:46:13.726Z level=ERROR run=423d84a8 message="stream error" providerID=openrouter modelID=google/gemini-nano-banana-2.1 session.id=ses_dcfdc5de3ffeG3KUoo56d7wWy5 small=true agent=title mode=primary error.error="AI_APICallError: This request requires at least $1.00 in balance for image or video output. To increase, visit https://openrouter.ai/workspaces/env/keys/12a48064fe340e5fa6c6738b0d692fa8264b2dd78e7b3db95be6bf8c6540a87e and adjust the key's total limit"

@@ -1,0 +1,49 @@
+{
+    "job_name": "2026-12-01__13-09-02",
+    "n_concurrent_trials": 1,
+    "environment": {
+        "type": "docker",
+        "extra_allowed_hosts": [
+            "deb.debian.org",
+            "archive.ubuntu.com",
+            "security.ubuntu.com",
+            "ports.ubuntu.com",
+            "github.com",
+            "raw.githubusercontent.com",
+            "nodejs.org",
+            "registry.npmjs.org"
+        ]
+    },
+    "agents": [
+        {
+            "name": "opencode",
+            "model_name": "openrouter/google/gemini-4-neon",
+            "extra_allowed_hosts": [
+                "openrouter.ai"
+            ],
+            "kwargs": {
+                "version": "1.19.6",
+                "opencode_config": {
+                    "snapshot": false,
+                    "provider": {
+                        "openrouter": {
+                            "models": {
+                                "google/gemini-4-neon": {
+                                    "limit": {
+                                        "context": 1048576,
+                                        "output": 65536
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "rnaseq-qc-triage"
+        }
+    ]
+}

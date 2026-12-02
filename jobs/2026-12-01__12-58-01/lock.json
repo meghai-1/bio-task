@@ -1,0 +1,96 @@
+{
+    "schema_version": 3,
+    "created_at": "2026-12-01T12:58:13.101473Z",
+    "harbor": {
+        "version": "0.25.0",
+        "is_editable": false
+    },
+    "n_concurrent_trials": 1,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "AgentAuthenticationError",
+            "ApiUsageLimitError",
+            "RewardFileEmptyError",
+            "AgentTimeoutError",
+            "UnsupportedModelParametersError",
+            "VerifierOutputParseError",
+            "VerifierTimeoutError",
+            "ModelNotFoundError",
+            "AgentSafetyRefusalError",
+            "RewardFileNotFoundError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "rnaseq-qc-triage",
+                "version": "1.0.0",
+                "type": "local",
+                "digest": "sha256:95ed13b41287efb03ff4cd8f602016f84eb98866a23337d10babc7b4016038e8",
+                "path": "rnaseq-qc-triage"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "opencode",
+                "model_name": "openrouter/google/gemini-4-neon",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [
+                    "openrouter.ai"
+                ],
+                "kwargs": {
+                    "version": "1.19.6",
+                    "opencode_config": {
+                        "snapshot": false,
+                        "provider": {
+                            "openrouter": {
+                                "models": {
+                                    "google/gemini-4-neon": {
+                                        "limit": {
+                                            "context": 1048576,
+                                            "output": 65536
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": [
+                    "deb.debian.org",
+                    "archive.ubuntu.com",
+                    "security.ubuntu.com",
+                    "ports.ubuntu.com",
+                    "github.com",
+                    "raw.githubusercontent.com",
+                    "nodejs.org",
+                    "registry.npmjs.org"
+                ]
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "separate"
+            }
+        }
+    ]
+}

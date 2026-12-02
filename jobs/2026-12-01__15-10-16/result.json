@@ -1,0 +1,43 @@
+{
+    "id": "b4edd77b-cfb2-40e2-a009-20e551eb0ddf",
+    "started_at": "2026-12-01T15:10:19.031956",
+    "updated_at": "2026-12-01T16:04:34.639386",
+    "finished_at": "2026-12-01T16:04:34.639386",
+    "n_total_trials": 3,
+    "stats": {
+        "n_completed_trials": 3,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "opencode__google/gemini-4-neon__adhoc": {
+                "n_trials": 3,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {
+                    "2": 0.0
+                },
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "rnaseq-qc-triage__DeX2b8x",
+                            "rnaseq-qc-triage__MMbjkPD",
+                            "rnaseq-qc-triage__YUemqfz"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 10582225,
+        "n_cache_tokens": 10066981,
+        "n_output_tokens": 106224,
+        "cost_usd": null
+    }
+}

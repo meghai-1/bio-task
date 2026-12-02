@@ -1,0 +1,25 @@
+timestamp=2026-12-01T05:54:03.801Z level=INFO run=7993802e message="creating instance" directory=/home/agent
+timestamp=2026-12-01T05:54:03.802Z level=INFO run=7993802e message=fromDirectory directory=/home/agent
+timestamp=2026-12-01T05:54:03.807Z level=INFO run=7993802e message=bootstrapping directory=/home/agent
+timestamp=2026-12-01T05:54:03.810Z level=INFO run=7993802e message=loading path=/home/agent/.config/opencode/config.json
+timestamp=2026-12-01T05:54:03.811Z level=INFO run=7993802e message=loading path=/home/agent/.config/opencode/opencode.json
+timestamp=2026-12-01T05:54:03.815Z level=INFO run=7993802e message=loading path=/home/agent/.config/opencode/opencode.jsonc
+timestamp=2026-12-01T05:54:04.085Z level=INFO run=7993802e message="all LSPs are disabled"
+timestamp=2026-12-01T05:54:04.086Z level=INFO run=7993802e message="all formatters are disabled"
+timestamp=2026-12-01T05:54:04.086Z level=INFO run=7993802e message=init
+timestamp=2026-12-01T05:54:04.272Z level=INFO run=7993802e message=created id=ses_dcfd52690ffeKQ5JBf8viNIhTs slug=jolly-rocket version=1.19.6 projectID=global directory=/home/agent path=home/agent workspaceID=undefined parentID=undefined title="New session - 2026-12-01T05:54:04.271Z" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1796104444272 time.updated=1796104444272
+timestamp=2026-12-01T05:54:04.287Z level=INFO run=7993802e message="event connected"
+timestamp=2026-12-01T05:54:04.337Z level=INFO run=7993802e message=loop session.id=ses_dcfd52690ffeKQ5JBf8viNIhTs step=0
+timestamp=2026-12-01T05:54:05.152Z level=ERROR run=7993802e message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/api.json) (cause: TypeError: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()))])"
+timestamp=2026-12-01T05:54:05.368Z level=INFO run=7993802e message="shell tool using shell" shell=/usr/bin/bash
+timestamp=2026-12-01T05:54:05.388Z level=INFO run=7993802e message=init count=1
+timestamp=2026-12-01T05:54:05.405Z level=INFO run=7993802e message=stream providerID=openrouter modelID=google/gemini-nano-banana-2.1 session.id=ses_dcfd52690ffeKQ5JBf8viNIhTs small=true agent=title mode=primary
+timestamp=2026-12-01T05:54:05.422Z level=INFO run=7993802e message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-nano-banana-2.1
+timestamp=2026-12-01T05:54:05.680Z level=WARN run=7993802e message="failed to initialize fff" error="Failed to init file picker: Can not run certain FFF features in a file system root or home directories. Consider smaller per-project directories."
+timestamp=2026-12-01T05:54:05.711Z level=INFO run=7993802e message="watcher backend" directory=/home/agent platform=linux backend=inotify
+timestamp=2026-12-01T05:54:05.725Z level=INFO run=7993802e message="project copy refresh started" projectID=global
+timestamp=2026-12-01T05:54:05.727Z level=INFO run=7993802e message="project copy refresh done" projectID=global updated=[] removed=[]
+timestamp=2026-12-01T05:54:05.749Z level=INFO run=7993802e message="booting location services" directory=/home/agent workspaceID=undefined
+timestamp=2026-12-01T05:54:05.977Z level=INFO run=7993802e message=process session.id=ses_dcfd52690ffeKQ5JBf8viNIhTs messageID=msg_2302adda4001gXYBlTzDN1Yxo5
+timestamp=2026-12-01T05:54:05.978Z level=INFO run=7993802e message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcfd52690ffeKQ5JBf8viNIhTs small=false agent=build mode=primary
+timestamp=2026-12-01T05:54:05.980Z level=INFO run=7993802e message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon

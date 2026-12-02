@@ -1,0 +1,333 @@
+timestamp=2026-12-01T15:48:09.809Z level=INFO run=3af46ac2 message="creating instance" directory=/home/agent
+timestamp=2026-12-01T15:48:09.810Z level=INFO run=3af46ac2 message=fromDirectory directory=/home/agent
+timestamp=2026-12-01T15:48:09.821Z level=INFO run=3af46ac2 message=bootstrapping directory=/home/agent
+timestamp=2026-12-01T15:48:09.825Z level=INFO run=3af46ac2 message=loading path=/home/agent/.config/opencode/config.json
+timestamp=2026-12-01T15:48:09.826Z level=INFO run=3af46ac2 message=loading path=/home/agent/.config/opencode/opencode.json
+timestamp=2026-12-01T15:48:09.839Z level=INFO run=3af46ac2 message=loading path=/home/agent/.config/opencode/opencode.jsonc
+timestamp=2026-12-01T15:48:09.998Z level=INFO run=3af46ac2 message="all LSPs are disabled"
+timestamp=2026-12-01T15:48:09.999Z level=INFO run=3af46ac2 message="all formatters are disabled"
+timestamp=2026-12-01T15:48:09.999Z level=INFO run=3af46ac2 message=init
+timestamp=2026-12-01T15:48:10.133Z level=INFO run=3af46ac2 message=created id=ses_dcdb53ceaffeCdzZvhOyvktDSv slug=shiny-cabin version=1.19.6 projectID=global directory=/home/agent path=home/agent workspaceID=undefined parentID=undefined title="New session - 2026-12-01T15:48:10.133Z" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1796140090133 time.updated=1796140090133
+timestamp=2026-12-01T15:48:10.141Z level=INFO run=3af46ac2 message="event connected"
+timestamp=2026-12-01T15:48:10.185Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=0
+timestamp=2026-12-01T15:48:11.219Z level=ERROR run=3af46ac2 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/api.json) (cause: TypeError: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()))])"
+timestamp=2026-12-01T15:48:11.300Z level=INFO run=3af46ac2 message="shell tool using shell" shell=/usr/bin/bash
+timestamp=2026-12-01T15:48:11.308Z level=INFO run=3af46ac2 message=init count=1
+timestamp=2026-12-01T15:48:11.321Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-nano-banana-2.1 session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=true agent=title mode=primary
+timestamp=2026-12-01T15:48:11.334Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-nano-banana-2.1
+timestamp=2026-12-01T15:48:11.418Z level=WARN run=3af46ac2 message="failed to initialize fff" error="Failed to init file picker: Can not run certain FFF features in a file system root or home directories. Consider smaller per-project directories."
+timestamp=2026-12-01T15:48:11.474Z level=INFO run=3af46ac2 message="watcher backend" directory=/home/agent platform=linux backend=inotify
+timestamp=2026-12-01T15:48:11.483Z level=INFO run=3af46ac2 message="project copy refresh started" projectID=global
+timestamp=2026-12-01T15:48:11.484Z level=INFO run=3af46ac2 message="project copy refresh done" projectID=global updated=[] removed=[]
+timestamp=2026-12-01T15:48:11.515Z level=INFO run=3af46ac2 message="booting location services" directory=/home/agent workspaceID=undefined
+timestamp=2026-12-01T15:48:11.766Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324ac799001GUljLTfpvFfFK2
+timestamp=2026-12-01T15:48:11.767Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:48:11.768Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:48:17.332Z level=INFO run=3af46ac2 message=evaluated permission=read pattern=home/agent/data/sample_metadata.csv action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-01T15:48:17.357Z level=INFO run=3af46ac2 message="touching file" file=/home/agent/data/sample_metadata.csv
+timestamp=2026-12-01T15:48:17.607Z level=INFO run=3af46ac2 message=evaluated permission=read pattern=home/agent/data/gene_annotations.csv action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-01T15:48:17.636Z level=INFO run=3af46ac2 message="touching file" file=/home/agent/data/gene_annotations.csv
+timestamp=2026-12-01T15:48:17.889Z level=INFO run=3af46ac2 message=evaluated permission=read pattern=home/agent/data/raw_counts.csv action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-01T15:48:17.896Z level=INFO run=3af46ac2 message="touching file" file=/home/agent/data/raw_counts.csv
+timestamp=2026-12-01T15:48:18.191Z level=INFO run=3af46ac2 message=evaluated permission=read pattern=home/agent/data/capture_targets.bed action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-01T15:48:18.205Z level=INFO run=3af46ac2 message="touching file" file=/home/agent/data/capture_targets.bed
+timestamp=2026-12-01T15:48:18.274Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=1
+timestamp=2026-12-01T15:48:18.287Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324ae2e3001qin7QYW1QslURF
+timestamp=2026-12-01T15:48:18.287Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:48:18.288Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:48:26.887Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="ls -la /home/agent /home/agent/data /logs /logs/artifacts 2>&1" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:48:26.923Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=2
+timestamp=2026-12-01T15:48:26.939Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324b04ac001OzMZ1SgalR4M7s
+timestamp=2026-12-01T15:48:26.939Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:48:26.941Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:48:45.902Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 - <<'EOF'\nimport pandas as pd\nimport numpy as np\n\ncounts = pd.read_csv('/home/agent/data/raw_counts.csv')\nmeta = pd.read_csv('/home/agent/data/sample_metadata.csv')\nannot = pd.read_csv('/home/agent/data/gene_annotations.csv')\nbed = pd.read_csv('/home/agent/data/capture_targets.bed', sep='\\t', header=None, names=['chrom', 'start_0', 'end_0', 'region_id'])\n\nprint(\"=== SHAPES ===\")\nprint(\"counts:\", counts.shape)\nprint(\"meta:\", meta.shape)\nprint(\"annot:\", annot.shape)\nprint(\"bed:\", bed.shape)\n\nprint(\"\\n=== GENE SYMBOLS RECONCILIATION ===\")\ncanon_set = set(annot['gene_id'])\nraw_syms = counts['gene_symbol'].tolist()\nprint(\"Total raw rows:\", len(raw_syms), \"Unique raw symbols:\", len(set(raw_syms)))\nprint(\"Exact matches in annot:\", sum(s in canon_set for s in raw_syms))\nnon_matching = [s for s in raw_syms if s not in canon_set]\nprint(\"Non-matching raw symbols:\", non_matching)\n\n# Duplicates in raw_syms\nfrom collections import Counter\ndup_raw = {k: v for k, v in Counter(raw_syms).items() if v > 1}\nprint(\"Duplicate exact raw symbols:\", dup_raw)\n\nmissing_canon = [g for g in annot['gene_id'] if g not in set(raw_syms)]\nprint(\"Canonical genes not exact-matched in raw_counts:\", missing_canon)\n\nprint(\"\\n=== ANNOT vs BED ===\")\nprint(\"annot head:\")\nprint(annot.head(15))\nprint(\"bed head:\")\nprint(bed.head(15))\n\n# Check if gene_annotations has any overlaps with itself or bed\nannot['span_bp'] = annot['end_1based'] - annot['start_1based'] + 1\nprint(\"\\nAnnot span_bp vs exon_length_bp:\")\nprint((annot['span_bp'] == annot['exon_length_bp']).value_counts())\nprint(annot[['gene_id', 'chrom', 'start_1based', 'end_1based', 'span_bp', 'exon_length_bp']].head(25))\n\n# Check BED intersections with each gene in annot\n# 1-based inclusive [s1, e1] in 0-based half-open is [s1 - 1, e1)\noverlaps = []\nfor idx, g in annot.iterrows():\n    gs = g['start_1based'] - 1\n    ge = g['end_1based']\n    sub = bed[bed['chrom'] == g['chrom']]\n    ivls = []\n    for _, b in sub.iterrows():\n        os = max(gs, b['start_0'])\n        oe = min(ge, b['end_0'])\n        if oe > os:\n            ivls.append((os, oe, b['region_id']))\n    # merge intervals if multiple\n    ivls_sorted = sorted(ivls)\n    merged = []\n    for s, e, r in ivls_sorted:\n        if merged and s <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], e))\n        else:\n            merged.append((s, e))\n    cap_bp = sum(e - s for s, e in merged)\n    overlaps.append({\n        'gene_id': g['gene_id'],\n        'chrom': g['chrom'],\n        'span_bp': ge - gs,\n        'exon_length_bp': g['exon_length_bp'],\n        'cap_bp': cap_bp,\n        'n_bed': len(ivls),\n        'ratio_to_span': cap_bp / (ge - gs),\n        'regions': [x[2] for x in ivls]\n    })\nov_df = pd.DataFrame(overlaps)\nprint(\"\\nOverlap summary:\")\nprint(\"n_bed value counts:\\n\", ov_df['n_bed'].value_counts())\nprint(\"cap_bp == 0 count:\", (ov_df['cap_bp'] == 0).sum())\nprint(\"cap_bp == span_bp count:\", (ov_df['cap_bp'] == ov_df['span_bp']).sum())\nprint(\"cap_bp < span_bp count:\", (ov_df['cap_bp'] < ov_df['span_bp']).sum())\nprint(\"\\nGenes with n_bed != 1 or cap_bp != span_bp (first 30):\")\nprint(ov_df[(ov_df['n_bed'] != 1) | (ov_df['cap_bp'] != ov_df['span_bp'])].head(30).to_string())\n\n# Also check if any BED intervals don't match any gene, or match >1 gene\nbed_matches = []\nfor idx, b in bed.iterrows():\n    sub = annot[annot['chrom'] == b['chrom']]\n    matched = []\n    for _, g in sub.iterrows():\n        gs = g['start_1based'] - 1\n        ge = g['end_1based']\n        if min(ge, b['end_0']) > max(gs, b['start_0']):\n            matched.append(g['gene_id'])\n    bed_matches.append((b['region_id'], len(matched), matched))\nbm_df = pd.DataFrame(bed_matches, columns=['region_id', 'n_genes', 'genes'])\nprint(\"\\nBED regions matching != 1 gene:\")\nprint(bm_df[bm_df['n_genes'] != 1].to_string())\nEOF" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:48:46.587Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=3
+timestamp=2026-12-01T15:48:46.598Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324b517d001s2BvffJ2PxtR3Q
+timestamp=2026-12-01T15:48:46.599Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:48:46.600Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:49:01.546Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:49:01.557Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/explore.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:49:01.616Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/explore.py
+timestamp=2026-12-01T15:49:01.617Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/explore.py
+timestamp=2026-12-01T15:49:01.639Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=4
+timestamp=2026-12-01T15:49:01.656Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324b8c490016VwcScm24ha7Gs
+timestamp=2026-12-01T15:49:01.657Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:49:01.659Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:49:05.381Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/explore.py > /tmp/opencode/explore_out.txt 2>&1" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:49:05.381Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="echo \"DONE\"" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:49:05.983Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=5
+timestamp=2026-12-01T15:49:05.991Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324b9d40001Tl2rsHWE35gq2E
+timestamp=2026-12-01T15:49:05.991Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:49:05.993Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:49:09.925Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:49:09.925Z level=INFO run=3af46ac2 message=evaluated permission=read pattern=tmp/opencode/explore_out.txt action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-01T15:49:09.939Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/explore_out.txt
+timestamp=2026-12-01T15:49:10.036Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=6
+timestamp=2026-12-01T15:49:10.047Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324bad15001DKtvzqDE9X4T1s
+timestamp=2026-12-01T15:49:10.048Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:49:10.049Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:49:21.324Z level=WARN run=3af46ac2 message="background dependency install failed" dir=/home/agent/.config/opencode error="Cause([Fail(NpmInstallFailedError (cause: FetchError: request to https://registry.npmjs.org/@opencode-ai%2fplugin failed, reason: Client network socket disconnected before secure TLS connection was established))])"
+timestamp=2026-12-01T15:49:27.284Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:49:27.299Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/explore.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:49:27.300Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/explore.py
+timestamp=2026-12-01T15:49:27.300Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/explore.py
+timestamp=2026-12-01T15:49:27.349Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=7
+timestamp=2026-12-01T15:49:27.374Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324bf0b8001oi2nB1Rc9Una7E
+timestamp=2026-12-01T15:49:27.375Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:49:27.378Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:49:30.878Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/explore.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:49:31.598Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=8
+timestamp=2026-12-01T15:49:31.606Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324c01500011Y4O7rqkdsGrAb
+timestamp=2026-12-01T15:49:31.607Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:49:31.608Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:49:53.962Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:49:53.969Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/explore_samples.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:49:53.970Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/explore_samples.py
+timestamp=2026-12-01T15:49:53.971Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/explore_samples.py
+timestamp=2026-12-01T15:49:53.983Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=9
+timestamp=2026-12-01T15:49:53.999Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324c58c2001YQjHAXTXEkaMM8
+timestamp=2026-12-01T15:49:54.000Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:49:54.002Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:49:57.473Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/explore_samples.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:49:57.949Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=10
+timestamp=2026-12-01T15:49:57.955Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324c683e001S2dRuRPQ3Tgq6n
+timestamp=2026-12-01T15:49:57.955Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:49:57.956Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:50:37.579Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:50:37.585Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/explore_structure.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:50:37.586Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/explore_structure.py
+timestamp=2026-12-01T15:50:37.587Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/explore_structure.py
+timestamp=2026-12-01T15:50:37.605Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=11
+timestamp=2026-12-01T15:50:37.619Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324d0327001EIDG9VN8QQZYUW
+timestamp=2026-12-01T15:50:37.620Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:50:37.621Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:50:40.962Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/explore_structure.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:50:41.483Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=12
+timestamp=2026-12-01T15:50:41.489Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324d124c001EcxazcZsHjUMaU
+timestamp=2026-12-01T15:50:41.489Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:50:41.490Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:51:20.867Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:51:20.875Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/explore_methods.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:51:20.876Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/explore_methods.py
+timestamp=2026-12-01T15:51:20.877Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/explore_methods.py
+timestamp=2026-12-01T15:51:20.889Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=13
+timestamp=2026-12-01T15:51:20.903Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324dac3d001V1yOdiyWOuD0rS
+timestamp=2026-12-01T15:51:20.904Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:51:20.906Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:51:26.970Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/explore_methods.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:51:31.355Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=14
+timestamp=2026-12-01T15:51:31.373Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324dd51c001UMKxLVcuk55uWQ
+timestamp=2026-12-01T15:51:31.373Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:51:31.374Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:51:51.620Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:51:51.635Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/forensic.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:51:51.635Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/forensic.py
+timestamp=2026-12-01T15:51:51.636Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/forensic.py
+timestamp=2026-12-01T15:51:51.680Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=15
+timestamp=2026-12-01T15:51:51.705Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324e2482001ZvUYwqz20juiP0
+timestamp=2026-12-01T15:51:51.705Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:51:51.707Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:51:56.770Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/forensic.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:51:58.931Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=16
+timestamp=2026-12-01T15:51:58.945Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324e40d6001LWocosFjC4op1a
+timestamp=2026-12-01T15:51:58.947Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:51:58.948Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:52:27.840Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:52:27.846Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/check_exon.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:52:27.847Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/check_exon.py
+timestamp=2026-12-01T15:52:27.847Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/check_exon.py
+timestamp=2026-12-01T15:52:27.898Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=17
+timestamp=2026-12-01T15:52:27.910Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324eb1fd001v4HiIuegcnsscE
+timestamp=2026-12-01T15:52:27.911Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:52:27.913Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:52:31.751Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/check_exon.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:52:32.473Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=18
+timestamp=2026-12-01T15:52:32.490Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324ec3db001S3DbJQVUKXxYT0
+timestamp=2026-12-01T15:52:32.491Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:52:32.493Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:53:10.056Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:53:10.060Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/check_slope.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:53:10.060Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/check_slope.py
+timestamp=2026-12-01T15:53:10.061Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/check_slope.py
+timestamp=2026-12-01T15:53:10.085Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=19
+timestamp=2026-12-01T15:53:10.098Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324f56c8001MLVnbpw0xZDctE
+timestamp=2026-12-01T15:53:10.099Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:53:10.100Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:53:14.026Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/check_slope.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:53:17.639Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=20
+timestamp=2026-12-01T15:53:17.657Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324f744f0010lm8ExqFrGd39h
+timestamp=2026-12-01T15:53:17.658Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:53:17.668Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:53:49.677Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:53:49.684Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/check_length_effect.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:53:49.685Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/check_length_effect.py
+timestamp=2026-12-01T15:53:49.685Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/check_length_effect.py
+timestamp=2026-12-01T15:53:49.694Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=21
+timestamp=2026-12-01T15:53:49.707Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2324ff181001PAOcnptrls1It9
+timestamp=2026-12-01T15:53:49.707Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:53:49.710Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:53:53.012Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/check_length_effect.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:53:53.619Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=22
+timestamp=2026-12-01T15:53:53.627Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2325000d4001h7uRcWmRz71RDS
+timestamp=2026-12-01T15:53:53.628Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:53:53.629Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:54:30.142Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:54:30.147Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/check_s04_s19.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:54:30.147Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/check_s04_s19.py
+timestamp=2026-12-01T15:54:30.148Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/check_s04_s19.py
+timestamp=2026-12-01T15:54:30.185Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=23
+timestamp=2026-12-01T15:54:30.200Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_232508fac001aoJd6wME4PPOZa
+timestamp=2026-12-01T15:54:30.201Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:54:30.202Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:54:33.932Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/check_s04_s19.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:54:34.411Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=24
+timestamp=2026-12-01T15:54:34.420Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_23250a02d001Gx9BH2M0Z5w5iP
+timestamp=2026-12-01T15:54:34.420Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:54:34.421Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:55:29.150Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:55:29.160Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/check_gen_model.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:55:29.161Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/check_gen_model.py
+timestamp=2026-12-01T15:55:29.162Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/check_gen_model.py
+timestamp=2026-12-01T15:55:29.172Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=25
+timestamp=2026-12-01T15:55:29.193Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_232517618001QKV4kniRDHRG6J
+timestamp=2026-12-01T15:55:29.194Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:55:29.195Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:55:33.309Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/check_gen_model.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:55:33.999Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=26
+timestamp=2026-12-01T15:55:34.015Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2325188f2001at2pAAuptQurwd
+timestamp=2026-12-01T15:55:34.015Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:55:34.017Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:56:16.458Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:56:16.462Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/check_sig_genes.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:56:16.470Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/check_sig_genes.py
+timestamp=2026-12-01T15:56:16.471Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/check_sig_genes.py
+timestamp=2026-12-01T15:56:16.485Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=27
+timestamp=2026-12-01T15:56:16.498Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_232522ee8001NNIxRh7P86TDCd
+timestamp=2026-12-01T15:56:16.499Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:56:16.500Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:56:20.556Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/check_sig_genes.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:56:22.687Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=28
+timestamp=2026-12-01T15:56:22.695Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_232524720001vx0mYQp7n31pZ7
+timestamp=2026-12-01T15:56:22.695Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:56:22.696Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:57:39.586Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:57:39.595Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/check_blocks.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:57:39.602Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/check_blocks.py
+timestamp=2026-12-01T15:57:39.603Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/check_blocks.py
+timestamp=2026-12-01T15:57:39.629Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=29
+timestamp=2026-12-01T15:57:39.664Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2325373b6001GIn2Ztqlz3HZ2M
+timestamp=2026-12-01T15:57:39.665Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:57:39.667Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:57:43.826Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/check_blocks.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:57:44.313Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=30
+timestamp=2026-12-01T15:57:44.320Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2325385fb001Iy3vi00exK6oXc
+timestamp=2026-12-01T15:57:44.321Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:57:44.321Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:58:53.717Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:58:53.729Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/check_lengths.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:58:53.731Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/check_lengths.py
+timestamp=2026-12-01T15:58:53.732Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/check_lengths.py
+timestamp=2026-12-01T15:58:53.749Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=31
+timestamp=2026-12-01T15:58:53.766Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_232549539001PjgSnHlOkjULn0
+timestamp=2026-12-01T15:58:53.767Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:58:53.769Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:59:00.232Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/check_lengths.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:59:03.311Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=32
+timestamp=2026-12-01T15:59:03.321Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_23254ba92001p5Thyo8chpD8Zq
+timestamp=2026-12-01T15:59:03.322Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:59:03.326Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:59:31.489Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:59:31.498Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/check_tpm_details.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:59:31.502Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/check_tpm_details.py
+timestamp=2026-12-01T15:59:31.502Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/check_tpm_details.py
+timestamp=2026-12-01T15:59:31.516Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=33
+timestamp=2026-12-01T15:59:31.538Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2325528c1001cz9tkFUJJuLta8
+timestamp=2026-12-01T15:59:31.539Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:59:31.541Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:59:35.048Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/check_tpm_details.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:59:35.630Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=34
+timestamp=2026-12-01T15:59:35.648Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2325538d1001p6VXgQ8SEsTWWW
+timestamp=2026-12-01T15:59:35.648Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:59:35.650Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T15:59:59.894Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T15:59:59.907Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/check_cap_corr.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T15:59:59.908Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/check_cap_corr.py
+timestamp=2026-12-01T15:59:59.908Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/check_cap_corr.py
+timestamp=2026-12-01T15:59:59.917Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=35
+timestamp=2026-12-01T15:59:59.927Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_2325597af0011894SqCVUlEH7U
+timestamp=2026-12-01T15:59:59.927Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T15:59:59.928Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T16:00:04.148Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/check_cap_corr.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T16:00:04.670Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=36
+timestamp=2026-12-01T16:00:04.682Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_23255aa43001UIxrq4qsXjrYDb
+timestamp=2026-12-01T16:00:04.683Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T16:00:04.683Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T16:00:55.389Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T16:00:55.395Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/check_depths.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T16:00:55.396Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/check_depths.py
+timestamp=2026-12-01T16:00:55.397Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/check_depths.py
+timestamp=2026-12-01T16:00:55.408Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=37
+timestamp=2026-12-01T16:00:55.423Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_232567074001r3mztDsdp6niWU
+timestamp=2026-12-01T16:00:55.424Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T16:00:55.426Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T16:00:59.931Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/check_depths.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T16:01:00.421Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=38
+timestamp=2026-12-01T16:01:00.430Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_232568407001Lds5l8UUSJAzvS
+timestamp=2026-12-01T16:01:00.431Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T16:01:00.431Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T16:01:48.646Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T16:01:48.650Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/full_audit.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T16:01:48.650Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/full_audit.py
+timestamp=2026-12-01T16:01:48.651Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/full_audit.py
+timestamp=2026-12-01T16:01:48.666Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=39
+timestamp=2026-12-01T16:01:48.684Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_23257407e001La15Sd6MHa2Dv6
+timestamp=2026-12-01T16:01:48.684Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T16:01:48.686Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T16:01:54.687Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T16:01:54.695Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/full_audit.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T16:01:54.696Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/full_audit.py
+timestamp=2026-12-01T16:01:54.699Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/full_audit.py
+timestamp=2026-12-01T16:01:55.307Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T16:01:55.310Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/full_audit.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T16:01:55.311Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/full_audit.py
+timestamp=2026-12-01T16:01:55.315Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/full_audit.py
+timestamp=2026-12-01T16:01:55.328Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=40
+timestamp=2026-12-01T16:01:55.350Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_232575a85001DLygqleLJPowGY
+timestamp=2026-12-01T16:01:55.350Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T16:01:55.353Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T16:01:59.280Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/full_audit.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T16:01:59.746Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=41
+timestamp=2026-12-01T16:01:59.759Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_232576bc4001Db36bWw408mYI4
+timestamp=2026-12-01T16:01:59.759Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T16:01:59.760Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T16:02:49.776Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T16:02:49.780Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/gene_audit.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T16:02:49.781Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/gene_audit.py
+timestamp=2026-12-01T16:02:49.781Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/gene_audit.py
+timestamp=2026-12-01T16:02:49.858Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=42
+timestamp=2026-12-01T16:02:49.880Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_232582f8600128ctg7iL4UTAM5
+timestamp=2026-12-01T16:02:49.880Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T16:02:49.882Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T16:02:54.009Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/gene_audit.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T16:02:57.085Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=43
+timestamp=2026-12-01T16:02:57.142Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_232584bec001ZT3TqbG9J6gwD5
+timestamp=2026-12-01T16:02:57.144Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T16:02:57.145Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T16:03:40.983Z level=INFO run=3af46ac2 message=evaluated permission=external_directory pattern=/tmp/opencode/* action.permission=external_directory action.pattern=/tmp/opencode/* action.action=allow
+timestamp=2026-12-01T16:03:40.993Z level=INFO run=3af46ac2 message=evaluated permission=edit pattern=tmp/opencode/run_de.py action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T16:03:40.996Z level=INFO run=3af46ac2 message=formatting file=/tmp/opencode/run_de.py
+timestamp=2026-12-01T16:03:40.996Z level=INFO run=3af46ac2 message="touching file" file=/tmp/opencode/run_de.py
+timestamp=2026-12-01T16:03:41.013Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=44
+timestamp=2026-12-01T16:03:41.031Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_23258f759001A4UltW55EoQ8bh
+timestamp=2026-12-01T16:03:41.032Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T16:03:41.033Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T16:03:44.875Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 /tmp/opencode/run_de.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T16:03:46.392Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=45
+timestamp=2026-12-01T16:03:46.399Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_232590c5b001SQ0yRxFhCKD3cB
+timestamp=2026-12-01T16:03:46.400Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T16:03:46.400Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon
+timestamp=2026-12-01T16:03:53.056Z level=INFO run=3af46ac2 message=evaluated permission=bash pattern="python3 - <<'EOF'\nimport pandas as pd\nimport numpy as np\n\nannot = pd.read_csv('/home/agent/data/gene_annotations.csv')\nres = pd.read_csv('/logs/artifacts/de_results.csv')\n\nwith open('/logs/artifacts/de_results.csv') as f:\n    header = f.readline().strip()\n\nassert header == 'gene_id,log2_fc,padj,is_significant', f\"Bad header: {header}\"\nassert len(res) == 250, f\"Expected 250 rows, got {len(res)}\"\nassert res['gene_id'].nunique() == 250, \"Duplicate gene_ids!\"\nassert set(res['gene_id']) == set(annot['gene_id']), \"gene_id mismatch!\"\nassert not res.isna().any().any(), \"NaN values present!\"\nassert np.isfinite(res['log2_fc']).all(), \"Non-finite log2_fc!\"\nassert ((res['padj'] >= 0) & (res['padj'] <= 1)).all(), \"padj out of [0,1]!\"\nassert set(res['is_significant'].unique()).issubset({0, 1}), \"Bad is_significant values!\"\nexpected_sig = ((res['log2_fc'].abs() >= 1.0) & (res['padj'] < 0.05)).astype(int)\nassert (res['is_significant'] == expected_sig).all(), \"is_significant inconsistent with log2_fc/padj!\"\n\nprint(\"ALL VALIDATION CHECKS PASSED!\")\nprint(\"Header:\", header)\nprint(\"Rows:\", len(res))\nprint(\"Significant:\", int(res['is_significant'].sum()))\nprint(\"\\nFirst 15 rows:\")\nprint(res.head(15).to_string(index=False))\nEOF" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-01T16:03:53.625Z level=INFO run=3af46ac2 message=loop session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv step=46
+timestamp=2026-12-01T16:03:53.639Z level=INFO run=3af46ac2 message=process session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv messageID=msg_23259289c001b72o2f72pR0tD2
+timestamp=2026-12-01T16:03:53.640Z level=INFO run=3af46ac2 message=stream providerID=openrouter modelID=google/gemini-4-neon session.id=ses_dcdb53ceaffeCdzZvhOyvktDSv small=false agent=build mode=primary
+timestamp=2026-12-01T16:03:53.640Z level=INFO run=3af46ac2 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=openrouter llm.model=google/gemini-4-neon

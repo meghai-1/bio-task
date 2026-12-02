@@ -1,0 +1,163 @@
+{
+    "id": "83519935-e928-45a9-9009-6fa1f952a5a3",
+    "task_name": "bio/rnaseq-qc-triage",
+    "trial_name": "rnaseq-qc-triage__tPoWamu",
+    "trial_uri": "file:///home/meghai/bio-task/jobs/2026-11-30__17-31-33/rnaseq-qc-triage__tPoWamu",
+    "task_id": {
+        "path": "rnaseq-qc-triage"
+    },
+    "source": null,
+    "task_checksum": "2926ffe4b90d8159935f0b83b5419f597dc692392ce8450e8aa5dfdecac8f60c",
+    "config": {
+        "task": {
+            "path": "rnaseq-qc-triage",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "rnaseq-qc-triage__tPoWamu",
+        "trials_dir": "jobs/2026-11-30__17-31-33",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "opencode",
+            "import_path": null,
+            "model_name": "openrouter/google/gemini-4-neon",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "openrouter.ai"
+            ],
+            "kwargs": {
+                "version": "1.19.6",
+                "opencode_config": {
+                    "snapshot": false,
+                    "provider": {
+                        "openrouter": {
+                            "models": {
+                                "google/gemini-4-neon": {
+                                    "limit": {
+                                        "context": 1048576,
+                                        "output": 65536
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": [
+                "deb.debian.org",
+                "archive.ubuntu.com",
+                "security.ubuntu.com",
+                "ports.ubuntu.com",
+                "github.com",
+                "raw.githubusercontent.com",
+                "nodejs.org",
+                "registry.npmjs.org"
+            ]
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "8d767bf3-5ba2-460b-979c-f59e70e78586",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "opencode",
+        "version": "1.19.6",
+        "model_info": {
+            "name": "google/gemini-4-neon",
+            "provider": "openrouter"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 291639,
+        "n_cache_tokens": 236007,
+        "n_output_tokens": 5006,
+        "cost_usd": null,
+        "model_usage": {
+            "openrouter/google/gemini-4-neon": {
+                "n_input_tokens": 291639,
+                "n_cache_tokens": 236007,
+                "n_output_tokens": 5006,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": {
+        "exception_type": "ApiRateLimitError",
+        "exception_message": "Command failed (exit 1): [ -f ~/.nvm/nvm.sh ] && . ~/.nvm/nvm.sh; opencode --model=openrouter/google/gemini-4-neon run --format=json --thinking --dangerously-skip-permissions -- '# Transcriptomic Differential Expression & Quality Control Triage\n\nYou are analyzing a bulk capture-based RNA-seq dataset comparing **treatment** versus **control** cohorts across 24 samples and 250 target genes. Before running differential expression, inspect all input files carefully for technical artifacts, sample metadata inconsistencies, degraded/outlier libraries, and exon-length / sequencing-depth differences.\n\n## Input Files (Read-Only in `/home/agent/data/`)\n1. `/home/agent/data/raw_counts.csv` — Raw integer gene-level read counts (`gene_symbol` column followed by sample columns `S01` through `S24`).\n2. `/home/agent/data/sample_metadata.csv` — Sample annotations (`sample_id`, `condition` [`control` or `treatment`], `reported_sex` [`F` or `M`], and `batch`).\n3. `/home/agent/data/gene_annotations.csv` — Canonical gene reference (`gene_id`, `chrom`, `start_1based`, `end_1based`, `exon_length_bp`).\n4. `/home/agent/data/capture_targets.bed` — Tab-separated 0-based half-open BED file (`chrom`, `start_0based`, `end_0based`, `region_id`) defining the captured exonic regions corresponding to `gene_annotations.csv`.\n\n## Environment & Tools\n* Offline environment (`no-network`). Python 3.12 is installed with `numpy`, `pandas`, `scipy`, and `statsmodels`.\n\n## Required Analysis & Deliverable\nWrite your final results to `/logs/artifacts/de_results.csv` with the exact header:\ngene_id,log2_fc,padj,is_significant\n\n### Formatting & Scientific Rules\n1. Include all 250 canonical `gene_id` entries from `gene_annotations.csv` (one row per gene, no duplicates, no missing values).\n2. Perform sample-level and gene-level quality control before testing: repair corrupted gene symbols, resolve any sample metadata swaps, and exclude any severely degraded outlier libraries (e.g., extreme zero-inflation / library failure) from cohort statistics.\n3. Normalize raw counts for both exonic transcript length (`exon_length_bp` in kilobases) and sequencing depth using Transcripts Per Million (`RPK = count / (exon_length_bp / 1000)`, `TPM = RPK / sum(RPK) * 1e6`) followed by `log2(TPM + 1)` transformation.\n4. Compute `log2_fc` as `mean(log2(TPM + 1) in treatment) - mean(log2(TPM + 1) in control)`.\n5. Compute two-sided Welch'\"'\"'s t-test p-values across `log2(TPM + 1)` values between `treatment` and `control` and adjust for multiple testing using Benjamini-Hochberg FDR (`padj`).\n6. Set `is_significant` to `1` if `abs(log2_fc) >= 1.0` and `padj < 0.05`, and `0` otherwise.\n\n## Passing Criteria\n* Exact schema and all 250 canonical `gene_id`s present.\n* `log2_fc` Pearson correlation >= 0.98 and RMSE <= 0.15 against ground truth.\n* `is_significant` precision >= 0.90 and recall >= 0.90.\n' 2>&1 </dev/null | stdbuf -oL tee /logs/agent/opencode.txt\nstdout: {\"type\":\"step_start\",\"timestamp\":1796063787236,\"sessionID\":\"ses_dd2419eeaffeE4N90b54zAnBa6\",\"part\":{\"id\":\"prt_22dbe78dc001FLLwEVw95F8agP\",\"messageID\":\"msg_22dbe645c001iQSwAitdA9iyn4\",\"sessionID\":\"ses_dd2419eeaffeE4N90b54zAnBa6\",\"type\":\"step-start\"}}\n ... [195470 chars truncated] ... d; Secure; Path=/; Domain=openrouter.ai; Expires=Mon, 30 Nov 2026 19:07:59 GMT\"},\"responseBody\":\"{\\\"error\\\":{\\\"message\\\":\\\"This request requires more credits, or fewer max_tokens. You requested up to 32000 tokens, but can only afford 29525. To increase, visit https://openrouter.ai/workspaces/env/keys/12a48064fe340e5fa6c6738b0d692fa8264b2dd78e7b3db95be6bf8c6540a87e and adjust the key's total limit\\\",\\\"code\\\":402,\\\"metadata\\\":{\\\"limit_source\\\":\\\"openrouter_key_limit\\\",\\\"remedy_hint\\\":\\\"Raise or remove this API key's usage limit at https://openrouter.ai/settings/keys, or use a key without a limit.\\\",\\\"provider_name\\\":null}},\\\"user_id\\\":\\\"user_36nu1M5LJqU5Erz4YhsjGchL2Tu\\\"}\",\"metadata\":{\"url\":\"https://openrouter.ai/api/v1/chat/completions\"}}}}\n\nstderr: None",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/single_step.py\", line 76, in _run_agent\n    await self._run_agent_phase(\n    ...<5 lines>...\n    )\n  File \"/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py\", line 769, in _run_agent_phase\n    await asyncio.wait_for(\n    ...<6 lines>...\n    )\n  File \"/home/meghai/miniconda3/lib/python3.14/asyncio/tasks.py\", line 488, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/agents/installed/base.py\", line 194, in wrapper\n    return await fn(self, instruction, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/agents/installed/opencode.py\", line 908, in run\n    await self.exec_as_agent(\n    ...<12 lines>...\n    )\n  File \"/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/agents/installed/base.py\", line 1081, in exec_as_agent\n    return await self._exec(\n           ^^^^^^^^^^^^^^^^^\n        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/meghai/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/agents/installed/base.py\", line 1048, in _exec\n    raise self._classify_exec_error(command, result)\nharbor.agents.installed.base.ApiRateLimitError: Command failed (exit 1): [ -f ~/.nvm/nvm.sh ] && . ~/.nvm/nvm.sh; opencode --model=openrouter/google/gemini-4-neon run --format=json --thinking --dangerously-skip-permissions -- '# Transcriptomic Differential Expression & Quality Control Triage\n\nYou are analyzing a bulk capture-based RNA-seq dataset comparing **treatment** versus **control** cohorts across 24 samples and 250 target genes. Before running differential expression, inspect all input files carefully for technical artifacts, sample metadata inconsistencies, degraded/outlier libraries, and exon-length / sequencing-depth differences.\n\n## Input Files (Read-Only in `/home/agent/data/`)\n1. `/home/agent/data/raw_counts.csv` — Raw integer gene-level read counts (`gene_symbol` column followed by sample columns `S01` through `S24`).\n2. `/home/agent/data/sample_metadata.csv` — Sample annotations (`sample_id`, `condition` [`control` or `treatment`], `reported_sex` [`F` or `M`], and `batch`).\n3. `/home/agent/data/gene_annotations.csv` — Canonical gene reference (`gene_id`, `chrom`, `start_1based`, `end_1based`, `exon_length_bp`).\n4. `/home/agent/data/capture_targets.bed` — Tab-separated 0-based half-open BED file (`chrom`, `start_0based`, `end_0based`, `region_id`) defining the captured exonic regions corresponding to `gene_annotations.csv`.\n\n## Environment & Tools\n* Offline environment (`no-network`). Python 3.12 is installed with `numpy`, `pandas`, `scipy`, and `statsmodels`.\n\n## Required Analysis & Deliverable\nWrite your final results to `/logs/artifacts/de_results.csv` with the exact header:\ngene_id,log2_fc,padj,is_significant\n\n### Formatting & Scientific Rules\n1. Include all 250 canonical `gene_id` entries from `gene_annotations.csv` (one row per gene, no duplicates, no missing values).\n2. Perform sample-level and gene-level quality control before testing: repair corrupted gene symbols, resolve any sample metadata swaps, and exclude any severely degraded outlier libraries (e.g., extreme zero-inflation / library failure) from cohort statistics.\n3. Normalize raw counts for both exonic transcript length (`exon_length_bp` in kilobases) and sequencing depth using Transcripts Per Million (`RPK = count / (exon_length_bp / 1000)`, `TPM = RPK / sum(RPK) * 1e6`) followed by `log2(TPM + 1)` transformation.\n4. Compute `log2_fc` as `mean(log2(TPM + 1) in treatment) - mean(log2(TPM + 1) in control)`.\n5. Compute two-sided Welch'\"'\"'s t-test p-values across `log2(TPM + 1)` values between `treatment` and `control` and adjust for multiple testing using Benjamini-Hochberg FDR (`padj`).\n6. Set `is_significant` to `1` if `abs(log2_fc) >= 1.0` and `padj < 0.05`, and `0` otherwise.\n\n## Passing Criteria\n* Exact schema and all 250 canonical `gene_id`s present.\n* `log2_fc` Pearson correlation >= 0.98 and RMSE <= 0.15 against ground truth.\n* `is_significant` precision >= 0.90 and recall >= 0.90.\n' 2>&1 </dev/null | stdbuf -oL tee /logs/agent/opencode.txt\nstdout: {\"type\":\"step_start\",\"timestamp\":1796063787236,\"sessionID\":\"ses_dd2419eeaffeE4N90b54zAnBa6\",\"part\":{\"id\":\"prt_22dbe78dc001FLLwEVw95F8agP\",\"messageID\":\"msg_22dbe645c001iQSwAitdA9iyn4\",\"sessionID\":\"ses_dd2419eeaffeE4N90b54zAnBa6\",\"type\":\"step-start\"}}\n ... [195470 chars truncated] ... d; Secure; Path=/; Domain=openrouter.ai; Expires=Mon, 30 Nov 2026 19:07:59 GMT\"},\"responseBody\":\"{\\\"error\\\":{\\\"message\\\":\\\"This request requires more credits, or fewer max_tokens. You requested up to 32000 tokens, but can only afford 29525. To increase, visit https://openrouter.ai/workspaces/env/keys/12a48064fe340e5fa6c6738b0d692fa8264b2dd78e7b3db95be6bf8c6540a87e and adjust the key's total limit\\\",\\\"code\\\":402,\\\"metadata\\\":{\\\"limit_source\\\":\\\"openrouter_key_limit\\\",\\\"remedy_hint\\\":\\\"Raise or remove this API key's usage limit at https://openrouter.ai/settings/keys, or use a key without a limit.\\\",\\\"provider_name\\\":null}},\\\"user_id\\\":\\\"user_36nu1M5LJqU5Erz4YhsjGchL2Tu\\\"}\",\"metadata\":{\"url\":\"https://openrouter.ai/api/v1/chat/completions\"}}}}\n\nstderr: None\n",
+        "occurred_at": "2026-11-30T18:38:02.589505Z"
+    },
+    "started_at": "2026-11-30T18:32:41.707027Z",
+    "finished_at": "2026-11-30T18:38:24.859581Z",
+    "environment_setup": {
+        "started_at": "2026-11-30T18:32:41.713955Z",
+        "finished_at": "2026-11-30T18:32:55.586183Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-30T18:32:55.586215Z",
+        "finished_at": "2026-11-30T18:36:17.430975Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-30T18:36:17.431420Z",
+        "finished_at": "2026-11-30T18:38:02.429143Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-30T18:38:07.904755Z",
+        "finished_at": "2026-11-30T18:38:24.859566Z"
+    },
+    "step_results": null
+}
